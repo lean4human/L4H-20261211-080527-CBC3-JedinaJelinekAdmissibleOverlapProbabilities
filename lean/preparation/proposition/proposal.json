@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a uniformly random permutation $A\\in S_n$, determine the probability that $AO(A)=\\{0,1,n\\}$ and its limit as $n\\to\\infty$. More generally, for each fixed finite $X\\subseteq\\mathbb N$ containing $0$ and $1$, determine the limit of the probability that $AO(A)=X\\cup\\{n\\}$.",
+      "id": "original-probability-questions",
+      "lean_fragment": "  ∀ (X : Finset ℕ) (hzero : 0 ∈ X), 1 ∈ X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A size $0\\le j\\le n$ belongs to $AO(A)$ if the first $j$ entries and the $j$ smallest entries, each read in position order, have the same relative order.",
+      "id": "admissible-overlap-definition",
+      "lean_fragment": "def wishpoolIsAdmissibleOverlap {n : ℕ} (A : Equiv.Perm (Fin n)) (j : ℕ) : Prop :=\n  ∃ h : j ≤ n, ∃ positions : Fin j ↪o Fin n,\n    (∀ i : Fin j, (A (positions i)).val < j) ∧\n    ∀ i t : Fin j,\n      (A (Fin.castLE h i) < A (Fin.castLE h t) ↔ A (positions i) < A (positions t))\n\nnoncomputable def wishpoolAdmissibleOverlaps {n : ℕ} (A : Equiv.Perm (Fin n)) : Finset ℕ := by\n  classical\n  exact (Finset.range (n + 1)).filter (wishpoolIsAdmissibleOverlap A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n=\\#\\{A\\in S_n: AO(A)=X\\cup\\{n\\}\\},\\qquad",
+      "id": "exact-event-count",
+      "lean_fragment": "noncomputable def wishpoolOverlapCount (X : Finset ℕ) (n : ℕ) : ℕ :=\n  Nat.card {A : Equiv.Perm (Fin n) // wishpoolAdmissibleOverlaps A = insert n X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_{n,j}=\\sum_{m\\in X\\cup\\{j\\}}\\binom{n-j}{j-m}^{2}(n-j-(j-m))!.",
+      "id": "completion-weight",
+      "lean_fragment": "def wishpoolOverlapWeight (X : Finset ℕ) (n j : ℕ) : ℕ :=\n  (insert j X).sum fun m =>\n    (Nat.choose (n - j) (j - m)) ^ 2 * Nat.factorial (n - j - (j - m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Taking $X=\\{0,1\\}$ gives $a_1=1$ and answers the finite-size and limiting questions for the basic case.",
+      "id": "base-and-basic-specialization",
+      "lean_fragment": "  ∀ (X : Finset ℕ) (hzero : 0 ∈ X), 1 ∈ X →\n    let ℓ := X.max' ⟨0, hzero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n+\\sum_{\\ell<j<n}a_j B_{n,j}=a_\\ell B_{n,\\ell}\\qquad(n\\ge\\ell).",
+      "id": "finite-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, ℓ ≤ n →\n      wishpoolOverlapCount X n +\n          (Finset.Ioo ℓ n).sum (fun j => wishpoolOverlapCount X j * wishpoolOverlapWeight X n j) =\n        wishpoolOverlapCount X ℓ * wishpoolOverlapWeight X n ℓ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\frac{a_n}{n!}\n=\\frac{a_\\ell}{(\\ell!)^2}-\\sum_{j>\\ell}\\frac{a_j}{(j!)^2}.",
+      "id": "real-probability-limit",
+      "lean_fragment": "    Filter.Tendsto (fun n : ℕ => (wishpoolOverlapCount X n : ℝ) / (n.factorial : ℝ))\n      Filter.atTop\n      (nhds ((wishpoolOverlapCount X ℓ : ℝ) / (ℓ.factorial : ℝ) ^ 2 -\n        tsum (fun j : ℕ =>\n          if ℓ < j then (wishpoolOverlapCount X j : ℝ) / (j.factorial : ℝ) ^ 2 else 0)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b65915d09f9c89753c4d825c446d31e6324ebdba",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a finite recurrence from an explicit base count and a real limit given by that base count divided by the square of its size factorial, less a convergent series of later counts divided by squared factorials. The set containing only zero and one yields both parts of the basic question.",
+      "credit": "Karolína Jediná and Vít Jelínek posed the questions. J. S. Kim supplied background on the joint occurrence of two prescribed patterns. Trureturing later formalized the exact count recurrence and limit.",
+      "motivation": "The paper asks how often a uniform permutation has a prescribed exact set of admissible overlaps, motivated by the sizes of co-shape Wilf classes.",
+      "statement": "For a uniformly random permutation $A\\in S_n$, determine the probability that $AO(A)=\\{0,1,n\\}$ and its limit as $n\\to\\infty$. More generally, for each fixed finite $X\\subseteq\\mathbb N$ containing $0$ and $1$, determine the limit of the probability that $AO(A)=X\\cup\\{n\\}$.\n\nWrite $\\ell=\\max X$ and set\n$$\na_n=\\#\\{A\\in S_n: AO(A)=X\\cup\\{n\\}\\},\\qquad\nB_{n,j}=\\sum_{m\\in X\\cup\\{j\\}}\\binom{n-j}{j-m}^{2}(n-j-(j-m))!.\n$$\nHere $B_{n,j}$ is used for $\\ell\\le j\\le n$, and a summand is zero when $j-m>n-j$. The probability at size $n$ is $a_n/n!$.\n\nProve that the counts can be computed from the finite base count $a_\\ell=\\#\\{A\\in S_\\ell: AO(A)=X\\}$ by the recurrence\n$$\na_n+\\sum_{\\ell<j<n}a_j B_{n,j}=a_\\ell B_{n,\\ell}\\qquad(n\\ge\\ell).\n$$\nProve also that the probabilities converge to the following value:\n$$\n\\lim_{n\\to\\infty}\\frac{a_n}{n!}\n=\\frac{a_\\ell}{(\\ell!)^2}-\\sum_{j>\\ell}\\frac{a_j}{(j!)^2}.\n$$\nTaking $X=\\{0,1\\}$ gives $a_1=1$ and answers the finite-size and limiting questions for the basic case.",
+      "title": "Jediná and Jelínek’s admissible-overlap probabilities"
+    },
+    "zh": {
+      "contribution": "目标从明确的有限初值给出计数递推，并证明实数极限等于初值除以初始长度阶乘的平方，再减去后续计数除以各自长度阶乘平方的收敛级数。固定集合只取零和一即可回答基本情形的两个子问。",
+      "credit": "Karolína Jediná 与 Vít Jelínek 提出这些问题。J. S. Kim 的结果提供两个指定模式联合出现的背景。精确计数的递推和极限由 Trureturing 随后形式化。",
+      "motivation": "论文由共形威尔夫等价类的大小出发，询问在均匀随机排列中，容许重叠集恰为指定集合的概率。",
+      "statement": "在 $S_n$ 中均匀随机选取排列 $A$。求 $AO(A)=\\{0,1,n\\}$ 的概率，以及该概率在 $n\\to\\infty$ 时的极限。更一般地，对每个固定的、包含 $0$ 和 $1$ 的有限集合 $X\\subseteq\\mathbb N$，求 $AO(A)=X\\cup\\{n\\}$ 的概率的极限。\n\n记 $\\ell=\\max X$，并定义\n$$\na_n=\\#\\{A\\in S_n: AO(A)=X\\cup\\{n\\}\\},\\qquad\nB_{n,j}=\\sum_{m\\in X\\cup\\{j\\}}\\binom{n-j}{j-m}^{2}(n-j-(j-m))!.\n$$\n这里仅在 $\\ell\\le j\\le n$ 时使用 $B_{n,j}$，且在 $j-m>n-j$ 时将对应项记为零。长度为 $n$ 时所求概率为 $a_n/n!$。\n\n证明计数可由有限初值 $a_\\ell=\\#\\{A\\in S_\\ell: AO(A)=X\\}$ 按下式递推计算：\n$$\na_n+\\sum_{\\ell<j<n}a_j B_{n,j}=a_\\ell B_{n,\\ell}\\qquad(n\\ge\\ell).\n$$\n再证明这些概率收敛到下列数值：\n$$\n\\lim_{n\\to\\infty}\\frac{a_n}{n!}\n=\\frac{a_\\ell}{(\\ell!)^2}-\\sum_{j>\\ell}\\frac{a_j}{(j!)^2}.\n$$\n取 $X=\\{0,1\\}$ 时，初值为 $a_1=1$，上述递推式和极限公式即给出基本情形的两个答案。",
+      "title": "Jediná 与 Jelínek 的排列容许重叠概率问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080527-CBC3-JedinaJelinekAdmissibleOverlapProbabilities",
+  "review_scope": {
+    "boundary_cases": "The empty and full selections always agree in pattern, and the singleton selections agree whenever the size is positive. Below the maximum the exact event is empty. At the maximum the finite sum is empty and the base weight is one.",
+    "correspondence": {
+      "conclusion": "The finite identity determines each later count from the finite base count and the earlier weights. The probabilities tend to the base count divided by its squared factorial less the strict factorial-square tail.",
+      "correspondence": "Finite permutations and counts give the discrete quantities. The real-valued sequence divides each count by the total number of permutations. Its natural-index limit uses a series with zero at and below the maximum of the fixed set.",
+      "definitions": "An overlap compares the relative order of a position prefix with the relative order of the smallest entries in their original position order. The exact count uses equality of finite sets. The completion weight sums squared binomial choices times a factorial.",
+      "hypotheses": "The permutation is uniform at each natural size. The prescribed finite set is fixed before varying the size, and must contain zero and one. The recurrence starts at its maximum.",
+      "reviewer": "site-review-SH1H6fkqrJ7th4NDGodRRZ3Y-YMSti2mcrn8E4uAQyM",
+      "scope": "These are the three exact-overlap questions in the source paragraph. The general recurrence constructs the values used in the limit. The theorem has no monotonicity exception and makes no claim about the sizes of other Wilf classes.",
+      "source_statement": "The second paragraph of the concluding remarks asks for the probability of the basic exact overlap set, its limit, and the limit for each fixed finite prescribed set augmented by the full size."
+    },
+    "dependencies": "The target uses Mathlib for finite permutations, finite sets, cardinality, factorials, binomial coefficients and limits. The later fixed proof uses a separate result on standardized restriction patterns and their completion fibers.",
+    "domains": "Positions and values are zero based in Lean. A finite set of naturals is fixed, counts and weights are natural numbers, and the limit and series take values in the reals.",
+    "nonvacuity": "The set consisting of zero and one satisfies both membership hypotheses, has maximum one, and has exactly one permutation in its base event. Other admitted sets are allowed to have zero counts.",
+    "preparer": "site-publication-b65915d09f9c89753c4d825c446d31e6324ebdba",
+    "reviewer": "site-review-SH1H6fkqrJ7th4NDGodRRZ3Y-YMSti2mcrn8E4uAQyM",
+    "source_sha256": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2",
+    "target_digest": "1e16f5363fedff5f2e23ee7f33eec9bf69c9e8117c77abb421100762f3ca0751"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karolína Jediná",
+      "Vít Jelínek"
+    ],
+    "locator": "Second paragraph of Concluding Remarks in Section Five of Avoiding All Patterns Except One, first arXiv version. The definition is in the second paragraph of The Results in the Introduction.",
+    "path": "README.md",
+    "prior_credit": "Jediná and Jelínek posed the exact overlap-set probability questions. They cited J. S. Kim for a joint limit involving two prescribed patterns in the prefix and smallest entries. The Trureturing project formalized the exact recurrence and limit.",
+    "revision": "b65915d09f9c89753c4d825c446d31e6324ebdba",
+    "sha256": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2"
+  },
+  "source_digest": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2",
+  "sources": {
+    "README.md": {
+      "sha256": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The prefix and the increasing list of positions of the smallest values have\nthe same relative order. Positions and values are indexed from zero. -/\ndef wishpoolIsAdmissibleOverlap {n : ℕ} (A : Equiv.Perm (Fin n)) (j : ℕ) : Prop :=\n  ∃ h : j ≤ n, ∃ positions : Fin j ↪o Fin n,\n    (∀ i : Fin j, (A (positions i)).val < j) ∧\n    ∀ i t : Fin j,\n      (A (Fin.castLE h i) < A (Fin.castLE h t) ↔ A (positions i) < A (positions t))\n\nnoncomputable def wishpoolAdmissibleOverlaps {n : ℕ} (A : Equiv.Perm (Fin n)) : Finset ℕ := by\n  classical\n  exact (Finset.range (n + 1)).filter (wishpoolIsAdmissibleOverlap A)\n\nnoncomputable def wishpoolOverlapCount (X : Finset ℕ) (n : ℕ) : ℕ :=\n  Nat.card {A : Equiv.Perm (Fin n) // wishpoolAdmissibleOverlaps A = insert n X}\n\ndef wishpoolOverlapWeight (X : Finset ℕ) (n j : ℕ) : ℕ :=\n  (insert j X).sum fun m =>\n    (Nat.choose (n - j) (j - m)) ^ 2 * Nat.factorial (n - j - (j - m))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Finset ℕ) (hzero : 0 ∈ X), 1 ∈ X →\n    let ℓ := X.max' ⟨0, hzero⟩\n    (∀ n : ℕ, ℓ ≤ n →\n      wishpoolOverlapCount X n +\n          (Finset.Ioo ℓ n).sum (fun j => wishpoolOverlapCount X j * wishpoolOverlapWeight X n j) =\n        wishpoolOverlapCount X ℓ * wishpoolOverlapWeight X n ℓ) ∧\n    Filter.Tendsto (fun n : ℕ => (wishpoolOverlapCount X n : ℝ) / (n.factorial : ℝ))\n      Filter.atTop\n      (nhds ((wishpoolOverlapCount X ℓ : ℝ) / (ℓ.factorial : ℝ) ^ 2 -\n        tsum (fun j : ℕ =>\n          if ℓ < j then (wishpoolOverlapCount X j : ℝ) / (j.factorial : ℝ) ^ 2 else 0)))\n",
+    "state": "preparing",
+    "target_digest": "1e16f5363fedff5f2e23ee7f33eec9bf69c9e8117c77abb421100762f3ca0751"
+  },
+  "target_id": "proposition"
+}

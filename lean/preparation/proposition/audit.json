@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The set containing just zero and one includes the full size only once when the size is one. Its event is empty at size zero.",
+      "clause": "original-probability-questions",
+      "conclusion": "The recurrence gives the finite probability for the basic set after division by the factorial. The limit furnishes the basic and the general limiting probabilities.",
+      "definitions": "The Lean domain is the finite subsets of the natural numbers and the permutation carrier uses a finite ordinal.",
+      "dependencies": "The recurrence and limit clauses supply the quantitative answers, with the uniform probability given by the event count over the total count.",
+      "hypotheses": "The prescribed set contains both zero and one before the permutation size varies.",
+      "nonvacuity": "The basic finite set meets the mathematical hypotheses and gives a nonempty event at size one.",
+      "quantifiers": "The paper quantifies over a uniformly sampled permutation at each size and over every fixed finite set in the general limit question.",
+      "scope_and_credit": "The three concrete questions are from Jediná and Jelínek in the second paragraph of Section Five. The overall Wilf class discussion provides motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero both selections are empty. At size one their patterns are unique. At full size both selections use the whole permutation in position order.",
+      "clause": "admissible-overlap-definition",
+      "conclusion": "The biconditional of strict comparisons expresses equality of the two induced permutations, which is the membership test used to define the finite overlap set.",
+      "definitions": "The increasing embedding selects the positions of the smallest values in position order. Its image has exactly the required size since the permutation is a bijection.",
+      "dependencies": "The finite ordinal and order embedding types preserve strict order, and the filter range includes the full permutation length.",
+      "hypotheses": "An overlap witness requires a size no larger than the permutation length, and every selected value has rank below that size.",
+      "nonvacuity": "The empty and full selections give overlap witnesses for every permutation. The ascending enumeration of the smallest values exists for every eligible size.",
+      "quantifiers": "For any permutation and candidate overlap size, the order comparison ranges over all ordered pairs of indices in the two selections.",
+      "scope_and_credit": "This is the authors’ definition in the second paragraph of The Results in the introduction, interpreting bottommost entries in their permutation diagram.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Below the maximum of the prescribed set the subtype is empty because the overlap set cannot contain any size above the length.",
+      "clause": "exact-event-count",
+      "conclusion": "The count is the numerator of the finite probability and of the real sequence used for the limit.",
+      "definitions": "The natural cardinality is taken over the subtype of permutations whose finite overlap set equals the prescribed set with the full length inserted.",
+      "dependencies": "Finite permutation cardinality gives the factorial denominator. The definition of admissible overlap gives the event in the subtype.",
+      "hypotheses": "Each event uses exact set equality. Uniform sampling on the entire permutation set determines the normalization by its cardinality.",
+      "nonvacuity": "At length one the only permutation realizes the prescribed set consisting of zero and one.",
+      "quantifiers": "The count is defined for each finite set and each natural permutation length, with the set held fixed in the eventual sequence.",
+      "scope_and_credit": "This count restates the event in the external authors’ general question. The count notation is used in the later quantitative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At intermediate size equal to the full size, only the shared size equal to it contributes. Both the binomial factor and the factorial then equal one.",
+      "clause": "completion-weight",
+      "conclusion": "Lean uses natural subtraction and a binomial coefficient that vanishes when its lower argument exceeds its upper argument, giving exactly the stated completion weight.",
+      "definitions": "Each summand is a binomial coefficient squared and multiplied by the factorial of the tail left after choosing the unshared elements.",
+      "dependencies": "The finite sum visits each index once. Mathlib natural binomial coefficients and factorials implement the given formula and its vanishing rule.",
+      "hypotheses": "Every possible shared size is at most the intermediate size in the stated range. The completion convention assigns zero when there is too little room.",
+      "nonvacuity": "The shared size equal to the intermediate size always occurs as an index and contributes the factorial of the entire remaining tail.",
+      "quantifiers": "The weight is applied for each intermediate size from the maximum of the fixed set through the full size, and sums over all elements of the fixed set with the intermediate size inserted.",
+      "scope_and_credit": "The explicit completion weight belongs to the later Trureturing answer and quantifies the original authors’ exact-overlap events.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one there is a unique permutation. Its only overlap sizes are zero and one and both occur, so the base count is one.",
+      "clause": "base-and-basic-specialization",
+      "conclusion": "The recurrence and the limit specialize to the basic questions. The stated singleton base evaluation follows directly from the exact count definition.",
+      "definitions": "The maximum is formed using zero as a witness of nonemptiness. The base count at that maximum has exactly the set as its overlap event.",
+      "dependencies": "The count at the maximum is unchanged by inserting it, because the maximum belongs to the set.",
+      "hypotheses": "In this specialization the fixed set contains the required values and the maximum is one.",
+      "nonvacuity": "This specialization simultaneously witnesses admissible hypotheses and a positive base count.",
+      "quantifiers": "The target ranges over all finite sets containing zero and one, so it permits the set consisting of those two values.",
+      "scope_and_credit": "The basic event comes from the authors’ first two subquestions. The base value is a direct consequence of the definition used in the answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the base size the index interval is empty and the weight is one. At the next size the interval is still empty.",
+      "clause": "finite-recurrence",
+      "conclusion": "Adding the weighted earlier counts to the current count yields the base count times its weight, thereby determining each later count.",
+      "definitions": "The open finite interval contains exactly the indices strictly between the maximum and the current size. Each earlier count is multiplied by its completion weight.",
+      "dependencies": "This identity uses natural counts, multiplication, and finite sums over an open interval. Division by the factorial converts the resulting counts to probabilities.",
+      "hypotheses": "The recurrence assumes the inclusive lower bound on length and the two outer membership hypotheses on the fixed set.",
+      "nonvacuity": "The specialization to the set consisting of zero and one supplies a positive starting count and computes the finite probabilities in the source question.",
+      "quantifiers": "For each admissible fixed set, the equality holds at every natural length at least its maximum, including that maximum.",
+      "scope_and_credit": "The recurrence is part of the later fixed proof. Its role in the review is to answer the finite question and compute the sequence for the limits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum index appears in the base term and is excluded from the tail. Sizes below the maximum contribute no probability.",
+      "clause": "real-probability-limit",
+      "conclusion": "The sequence converges to the base count divided by its squared factorial, less the infinite sum of the later counts divided by their squared factorials.",
+      "definitions": "The probability sequence and the series lie in the reals. Each series denominator is the square of the factorial of its own index.",
+      "dependencies": "The exact count is at most the number of permutations. This bounds each tail term by the reciprocal of its factorial. The fixed proof establishes convergence and identifies the limit.",
+      "hypotheses": "Membership of zero and one remains fixed. The series summand has support only strictly above the maximum.",
+      "nonvacuity": "The fixed set containing only zero and one gives a concrete limit instance, and the series converges by comparison with the reciprocal factorial series.",
+      "quantifiers": "For every admissible fixed set, the size goes to infinity along the natural numbers. The summation index ranges over natural numbers above the maximum of that set.",
+      "scope_and_credit": "This formula is the later Trureturing answer to both source limit questions. Kim is credited for the prescribed-pattern joint limit cited as background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf32bb1068ef4f5a1359e255a48e059b258ad167fc99e2ff5fe91d73da69b0d0",
+  "repository": "lean4human/L4H-20261211-080527-CBC3-JedinaJelinekAdmissibleOverlapProbabilities",
+  "reviewer_operation": "site-review-SH1H6fkqrJ7th4NDGodRRZ3Y-YMSti2mcrn8E4uAQyM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript retains the three questions from the second paragraph of Section Five: the finite probability for the basic exact set, its limit, and the limit for every fixed finite set containing zero and one. Its overlap definition is the same as the one in the introduction. The Lean target represents both selections by their order comparisons, counts exact events, and proves the recurrence and the real limit. The recurrence at the basic set computes its finite probabilities from its unique size-one permutation. The real limit applies both to that specialization and to all the separately quantified general cases. The authors’ question and Kim’s background have separate credits from the later fixed Trureturing result that supplies the recurrence and the limit.",
+  "source_digest": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2",
+  "target_id": "proposition"
+}
