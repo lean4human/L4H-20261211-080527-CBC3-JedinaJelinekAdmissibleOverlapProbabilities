@@ -24,6 +24,30 @@
           "value": "递推式从有限初值出发计算精确的有限长度概率。极限公式给出每个固定有限容许重叠集添入全长后恰好出现的渐近频率。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty and full selections always agree in pattern, and the singleton selections agree whenever the size is positive. Below the maximum the exact event is empty. At the maximum the finite sum is empty and the base weight is one.",
+        "correspondence": {
+          "conclusion": "The finite identity determines each later count from the finite base count and the earlier weights. The probabilities tend to the base count divided by its squared factorial less the strict factorial-square tail.",
+          "correspondence": "Finite permutations and counts give the discrete quantities. The real-valued sequence divides each count by the total number of permutations. Its natural-index limit uses a series with zero at and below the maximum of the fixed set.",
+          "definitions": "An overlap compares the relative order of a position prefix with the relative order of the smallest entries in their original position order. The exact count uses equality of finite sets. The completion weight sums squared binomial choices times a factorial.",
+          "hypotheses": "The permutation is uniform at each natural size. The prescribed finite set is fixed before varying the size, and must contain zero and one. The recurrence starts at its maximum.",
+          "reviewer": "site-review-SH1H6fkqrJ7th4NDGodRRZ3Y-YMSti2mcrn8E4uAQyM",
+          "scope": "These are the three exact-overlap questions in the source paragraph. The general recurrence constructs the values used in the limit. The theorem has no monotonicity exception and makes no claim about the sizes of other Wilf classes.",
+          "source_statement": "The second paragraph of the concluding remarks asks for the probability of the basic exact overlap set, its limit, and the limit for each fixed finite prescribed set augmented by the full size."
+        },
+        "dependencies": "The target uses Mathlib for finite permutations, finite sets, cardinality, factorials, binomial coefficients and limits. The later fixed proof uses a separate result on standardized restriction patterns and their completion fibers.",
+        "domains": "Positions and values are zero based in Lean. A finite set of naturals is fixed, counts and weights are natural numbers, and the limit and series take values in the reals.",
+        "evidence": {
+          "audit_sha256": "0245f675102abfafb7b3981e5feb9aef37f5933b633a39b500995cba92a8d3a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf32bb1068ef4f5a1359e255a48e059b258ad167fc99e2ff5fe91d73da69b0d0"
+        },
+        "nonvacuity": "The set consisting of zero and one satisfies both membership hypotheses, has maximum one, and has exactly one permutation in its base event. Other admitted sets are allowed to have zero counts.",
+        "preparer": "site-publication-b65915d09f9c89753c4d825c446d31e6324ebdba",
+        "reviewer": "site-review-SH1H6fkqrJ7th4NDGodRRZ3Y-YMSti2mcrn8E4uAQyM",
+        "source_sha256": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2",
+        "target_digest": "1e16f5363fedff5f2e23ee7f33eec9bf69c9e8117c77abb421100762f3ca0751"
+      },
       "source": {
         "authors": [
           "Karolína Jediná",
@@ -35,7 +59,7 @@
         "revision": "b65915d09f9c89753c4d825c446d31e6324ebdba",
         "sha256": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e16f5363fedff5f2e23ee7f33eec9bf69c9e8117c77abb421100762f3ca0751"
     }
   }
