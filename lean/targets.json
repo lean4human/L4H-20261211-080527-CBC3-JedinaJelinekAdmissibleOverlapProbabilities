@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080527-CBC3-JedinaJelinekAdmissibleOverlapProbabilities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a uniformly random permutation $A\\in S_n$, determine the probability that $AO(A)=\\{0,1,n\\}$ and its limit as $n\\to\\infty$. More generally, for each fixed finite $X\\subseteq\\mathbb N$ containing $0$ and $1$, determine the limit of the probability that $AO(A)=X\\cup\\{n\\}$.\n\nWrite $\\ell=\\max X$ and set\n$$\na_n=\\#\\{A\\in S_n: AO(A)=X\\cup\\{n\\}\\},\\qquad\nB_{n,j}=\\sum_{m\\in X\\cup\\{j\\}}\\binom{n-j}{j-m}^{2}(n-j-(j-m))!.\n$$\nHere $B_{n,j}$ is used for $\\ell\\le j\\le n$, and a summand is zero when $j-m>n-j$. The probability at size $n$ is $a_n/n!$.\n\nProve that the counts can be computed from the finite base count $a_\\ell=\\#\\{A\\in S_\\ell: AO(A)=X\\}$ by the recurrence\n$$\na_n+\\sum_{\\ell<j<n}a_j B_{n,j}=a_\\ell B_{n,\\ell}\\qquad(n\\ge\\ell).\n$$\nProve also that the probabilities converge to the following value:\n$$\n\\lim_{n\\to\\infty}\\frac{a_n}{n!}\n=\\frac{a_\\ell}{(\\ell!)^2}-\\sum_{j>\\ell}\\frac{a_j}{(j!)^2}.\n$$\nTaking $X=\\{0,1\\}$ gives $a_1=1$ and answers the finite-size and limiting questions for the basic case.",
+          "title": "Jediná and Jelínek’s admissible-overlap probabilities",
+          "value": "The recurrence computes the exact finite probabilities from a finite starting count. The limit formula determines the asymptotic frequency of each fixed finite admissible-overlap set augmented by the full size."
+        },
+        "zh": {
+          "statement": "在 $S_n$ 中均匀随机选取排列 $A$。求 $AO(A)=\\{0,1,n\\}$ 的概率，以及该概率在 $n\\to\\infty$ 时的极限。更一般地，对每个固定的、包含 $0$ 和 $1$ 的有限集合 $X\\subseteq\\mathbb N$，求 $AO(A)=X\\cup\\{n\\}$ 的概率的极限。\n\n记 $\\ell=\\max X$，并定义\n$$\na_n=\\#\\{A\\in S_n: AO(A)=X\\cup\\{n\\}\\},\\qquad\nB_{n,j}=\\sum_{m\\in X\\cup\\{j\\}}\\binom{n-j}{j-m}^{2}(n-j-(j-m))!.\n$$\n这里仅在 $\\ell\\le j\\le n$ 时使用 $B_{n,j}$，且在 $j-m>n-j$ 时将对应项记为零。长度为 $n$ 时所求概率为 $a_n/n!$。\n\n证明计数可由有限初值 $a_\\ell=\\#\\{A\\in S_\\ell: AO(A)=X\\}$ 按下式递推计算：\n$$\na_n+\\sum_{\\ell<j<n}a_j B_{n,j}=a_\\ell B_{n,\\ell}\\qquad(n\\ge\\ell).\n$$\n再证明这些概率收敛到下列数值：\n$$\n\\lim_{n\\to\\infty}\\frac{a_n}{n!}\n=\\frac{a_\\ell}{(\\ell!)^2}-\\sum_{j>\\ell}\\frac{a_j}{(j!)^2}.\n$$\n取 $X=\\{0,1\\}$ 时，初值为 $a_1=1$，上述递推式和极限公式即给出基本情形的两个答案。",
+          "title": "Jediná 与 Jelínek 的排列容许重叠概率问题",
+          "value": "递推式从有限初值出发计算精确的有限长度概率。极限公式给出每个固定有限容许重叠集添入全长后恰好出现的渐近频率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Karolína Jediná",
+          "Vít Jelínek"
+        ],
+        "locator": "Second paragraph of Concluding Remarks in Section Five of Avoiding All Patterns Except One, first arXiv version. The definition is in the second paragraph of The Results in the Introduction.",
+        "path": "README.md",
+        "prior_credit": "Jediná and Jelínek posed the exact overlap-set probability questions. They cited J. S. Kim for a joint limit involving two prescribed patterns in the prefix and smallest entries. The Trureturing project formalized the exact recurrence and limit.",
+        "revision": "b65915d09f9c89753c4d825c446d31e6324ebdba",
+        "sha256": "add0111862b7afaba519facd3991265dca5b1f748b1a5d99a6fcb4e6411751a2"
+      },
+      "state": "preparing",
+      "target_digest": "1e16f5363fedff5f2e23ee7f33eec9bf69c9e8117c77abb421100762f3ca0751"
+    }
+  }
 }
