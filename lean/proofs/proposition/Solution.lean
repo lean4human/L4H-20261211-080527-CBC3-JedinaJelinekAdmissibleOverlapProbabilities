@@ -18,10 +18,6 @@ open private low from D5.S3.Combinatorics.Permutation.JedinaJelinekOverlapFibers
 open private card_low from D5.S3.Combinatorics.Permutation.JedinaJelinekOverlapFibers
 open private orderEmb_low from D5.S3.Combinatorics.Permutation.JedinaJelinekOverlapFibers
 
-set_option maxSynthPendingDepth 3
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-
 private theorem wishpool_pattern_lt_iff {n j : ℕ} (π : Equiv.Perm (Fin n))
     (positions : Finset (Fin n)) (hcard : positions.card = j) (i t : Fin j) :
     pattern π positions hcard i < pattern π positions hcard t ↔
